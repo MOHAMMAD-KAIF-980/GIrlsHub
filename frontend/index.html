@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shield & Shine | Premium Girls Hub</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="bg-gradient"></div>
+
+    <div class="app-interface">
+        <header class="glass-header">
+            <div class="logo">Shield<span>&</span>Shine</div>
+            <div class="header-actions">
+                <span class="user-greet">Hi, Brave One! 👋</span>
+                <button class="sos-btn-premium" onclick="sendSOS()">SOS</button>
+            </div>
+        </header>
+
+        <main class="content-grid">
+            
+            <section class="glass-card planner">
+                <div class="card-header">
+                    <h2>📅 Productivity Planner</h2>
+                    <p>Organize your day, achieve your dreams.</p>
+                </div>
+                <div class="input-group">
+                    <input type="text" id="taskInput" placeholder="Add a new goal...">
+                    <button class="add-btn" onclick="saveTask()">Add Goal</button>
+                </div>
+                <ul id="taskList" class="task-list">
+                    </ul>
+            </section>
+
+            <section class="glass-card safety">
+                <div class="card-header">
+                    <h2>🛡️ Safety Toolkit</h2>
+                    <p>Your instant shield in emergencies.</p>
+                </div>
+                <div class="safety-actions">
+                    <button class="action-btn location" onclick="getLocation()">
+                        <i>📍</i> Share Location
+                    </button>
+                    <button class="action-btn contacts" onclick="showContacts()">
+                        <i>📞</i> Trusted Contacts
+                    </button>
+                </div>
+                <div class="emergency-numbers">
+                    <h3>Emergency Numbers</h3>
+                    <div class="num-item"><span>Women Helpline</span> <strong>1091</strong></div>
+                    <div class="num-item"><span>Police</span> <strong>100</strong></div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

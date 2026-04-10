@@ -1,0 +1,291 @@
+/* --- CSS VARIABLES & RESET --- */
+:root {
+    --primary: #8b5cf6; /* Vibrant Purple */
+    --primary-dark: #7c3aed;
+    --secondary: #ec4899; /* Pink accent */
+    --danger: #ef4444;
+    --glass: rgba(255, 255, 255, 0.15);
+    --text-main: #1f2937;
+    --text-muted: #6b7280;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif; /* Modern, friendly font */
+}
+
+body {
+    background: #0f172a; /* Dark base for gradient to pop */
+    overflow-x: hidden;
+    color: var(--text-main);
+}
+
+/* --- BACKGROUND GRADIENT (Smooth & Subtle) --- */
+.bg-gradient {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #ddd6fe 0%, #fce7f3 100%);
+    z-index: -1;
+    filter: blur(100px); /* Creates soft glow effect */
+}
+
+/* --- MAIN LAYOUT --- */
+.app-interface {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    min-height: 100vh;
+}
+
+/* --- GLASS NAVIGATION --- */
+.glass-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 5%;
+    background: rgba(255, 255, 255, 0.3); /* Transparent background */
+    -webkit-backdrop-filter: blur(15px);
+    backdrop-filter: blur(15px); /* Crucial blur for glass effect */
+    border-radius: 50px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 8px 32px rgba(31, 38, 135, 0.1);
+    position: sticky;
+    top: 20px;
+    z-index: 100;
+    margin-bottom: 40px;
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: 700;
+    letter-spacing: -1px;
+}
+
+.logo span {
+    color: var(--primary);
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.user-greet {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+.sos-btn-premium {
+    background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 50px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    box-shadow: 0 10px 20px rgba(239, 68, 68, 0.3);
+    transition: all 0.3s ease;
+}
+
+.sos-btn-premium:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 15px 25px rgba(239, 68, 68, 0.4);
+}
+
+/* --- CONTENT GRID & GLASS CARDS --- */
+.content-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 30px;
+}
+
+.glass-card {
+    background: rgba(255, 255, 255, 0.4);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    border-radius: 30px;
+    padding: 30px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.glass-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+}
+
+.card-header h2 {
+    font-size: 1.8rem;
+    margin-bottom: 5px;
+    color: #111;
+}
+
+.card-header p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    margin-bottom: 25px;
+}
+
+/* --- PLANNER SECTION STYLES --- */
+.input-group {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+input {
+    flex: 1;
+    padding: 15px;
+    border-radius: 15px;
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    background: rgba(255, 255, 255, 0.6);
+    outline: none;
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+}
+
+input:focus {
+    border-color: var(--primary);
+}
+
+.add-btn {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 0 25px;
+    border-radius: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.add-btn:hover {
+    background: var(--primary-dark);
+}
+
+.task-list {
+    list-style: none;
+    margin-top: 20px;
+}
+
+.task-list li {
+    background: white;
+    padding: 15px;
+    border-radius: 12px;
+    margin-bottom: 10px;
+    border-left: 5px solid var(--primary);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    animation: slideIn 0.4s ease forwards;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+}
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateX(-10px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+/* --- SAFETY SECTION STYLES --- */
+.safety-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.action-btn {
+    background: white;
+    border: 1px solid #eee;
+    padding: 20px;
+    border-radius: 18px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.3s ease;
+}
+
+.action-btn i { font-size: 1.5rem; }
+
+.action-btn:hover {
+    background: #fafafa;
+    transform: scale(1.03);
+    border-color: #ddd;
+}
+
+.emergency-numbers {
+    background: rgba(255, 255, 255, 0.5);
+    padding: 20px;
+    border-radius: 18px;
+}
+
+.emergency-numbers h3 {
+    font-size: 1rem;
+    margin-bottom: 10px;
+    color: var(--text-muted);
+}
+
+.num-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+}
+
+.num-item:last-child { border-bottom: none; }
+
+.num-item strong {
+    color: var(--primary);
+    font-size: 1.1rem;
+}
+
+/* --- MOBILE RESPONSIVENESS --- */
+@media (max-width: 768px) {
+    .glass-header {
+        flex-direction: column;
+        gap: 10px;
+        border-radius: 20px;
+        top: 10px;
+    }
+    .user-greet { display: none; }
+    .card-header h2 { font-size: 1.5rem; }
+    .content-grid { grid-template-columns: 1fr; }
+}
+.task-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: white;
+    padding: 12px 20px;
+    margin-bottom: 10px;
+    border-radius: 12px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.delete-btn {
+    background: #fee2e2;
+    color: #ef4444;
+    border: none;
+    padding: 8px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.delete-btn:hover {
+    background: #fecaca;
+    transform: scale(1.1);
+}
